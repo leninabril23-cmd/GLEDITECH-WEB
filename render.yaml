@@ -1,8 +1,18 @@
+# GLEDITECH: sitio estatico nuevo, sin servidor Node.js en ejecucion.
+# Usa un nombre distinto del Web Service anterior; no lo convierte ni elimina.
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 services:
   - type: web
-    name: gleditech-web-corporativa
-    runtime: node
-    plan: free
-    buildCommand: npm install --omit=dev
-    startCommand: npm start
-    healthCheckPath: /health
+    name: gleditech-estatica-20261203
+    runtime: static
+    branch: main
+    buildCommand: test -f public/index.html && test -f public/styles.css && test -f public/app.js && test -f public/config.js
+    staticPublishPath: ./public
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - public/**
+        - render.yaml
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
